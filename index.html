@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>طرح درس شخصی‌سازی شده کسرها - پایه چهارم</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f0f7ff;
+            color: #333;
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .header {
+            text-align: center;
+            background: linear-gradient(135deg, #1e3c72, #2a5298);
+            color: white;
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .header h1 {
+            margin: 0;
+            font-size: 2.2rem;
+        }
+        
+        .header p {
+            margin-top: 10px;
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+        
+        .info-box {
+            background-color: white;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+            border-right: 5px solid #4CAF50;
+        }
+        
+        .info-box h3 {
+            color: #2a5298;
+            margin-top: 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .info-box h3 i {
+            color: #4CAF50;
+        }
+        
+        .path-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .path-column {
+            flex: 1;
+            min-width: 300px;
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s ease;
+        }
+        
+        .path-column:hover {
+            transform: translateY(-5px);
+        }
+        
+        .path-header {
+            color: white;
+            padding: 20px;
+            text-align: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+        
+        .path-a .path-header {
+            background-color: #2196F3;
+        }
+        
+        .path-b .path-header {
+            background-color: #4CAF50;
+        }
+        
+        .path-c .path-header {
+            background-color: #FF9800;
+        }
+        
+        .session {
+            padding: 20px;
+            border-bottom: 1px dashed #eee;
+        }
+        
+        .session:last-child {
+            border-bottom: none;
+        }
+        
+        .session h4 {
+            margin-top: 0;
+            color: #333;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .session h4 i {
+            font-size: 1.2rem;
+        }
+        
+        .goal, .activity, .assessment {
+            margin-bottom: 15px;
+        }
+        
+        .goal h5, .activity h5, .assessment h5 {
+            margin: 0 0 5px 0;
+            color: #555;
+            font-size: 1rem;
+        }
+        
+        .goal p, .activity p, .assessment p {
+            margin: 0;
+            font-size: 0.95rem;
+            color: #666;
+        }
+        
+        .games-section {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .game-card {
+            flex: 1;
+            min-width: 250px;
+            background-color: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+        }
+        
+        .game-card h3 {
+            margin-top: 0;
+            color: white;
+            padding: 10px 15px;
+            border-radius: 8px;
+            font-size: 1.3rem;
+        }
+        
+        .game-a h3 {
+            background-color: #2196F3;
+        }
+        
+        .game-b h3 {
+            background-color: #4CAF50;
+        }
+        
+        .game-c h3 {
+            background-color: #FF9800;
+        }
+        
+        .resources-section {
+            background-color: white;
+            border-radius: 10px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            margin-bottom: 30px;
+        }
+        
+        .resources-section h2 {
+            color: #2a5298;
+            margin-top: 0;
+            text-align: center;
+            border-bottom: 2px solid #eee;
+            padding-bottom: 15px;
+        }
+        
+        .resource-category {
+            margin-bottom: 25px;
+        }
+        
+        .resource-category h3 {
+            color: #4CAF50;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .resource-list {
+            list-style-type: none;
+            padding: 0;
+        }
+        
+        .resource-list li {
+            margin-bottom: 12px;
+            padding: 12px 15px;
+            background-color: #f9f9f9;
+            border-radius: 8px;
+            border-right: 4px solid #2196F3;
+        }
+        
+        .resource-list a {
+            color: #2196F3;
+            text-decoration: none;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .resource-list a:hover {
+            text-decoration: underline;
+        }
+        
+        .notes {
+            background-color: #fffde7;
+            border-radius: 10px;
+            padding: 20px;
+            border-right: 5px solid #FFC107;
+        }
+        
+        .notes h3 {
+            color: #FF9800;
+            margin-top: 0;
+        }
+        
+        .notes ul {
+            padding-right: 20px;
+        }
+        
+        .notes li {
+            margin-bottom: 10px;
+        }
+        
+        .footer {
+            text-align: center;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #ddd;
+            color: #666;
+            font-size: 0.9rem;
+        }
+        
+        @media (max-width: 992px) {
+            .path-column {
+                min-width: 100%;
+            }
+            
+            .game-card {
+                min-width: 100%;
+            }
+        }
+        
+        .icon {
+            margin-left: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1><i class="fas fa-chalkboard-teacher"></i> طرح درس شخصی‌سازی شده برای درس "کسرها"</h1>
+        <p>پایه چهارم ابتدایی | 3 جلسه 45 دقیقه‌ای | روش تدریس تاوت‌محور</p>
+    </div>
+    
+    <div class="info-box">
+        <h3><i class="fas fa-info-circle"></i> راهنمای استفاده از طرح درس</h3>
+        <p>این طرح درس در سه مسیر جداگانه برای دانش‌آموزان با سطوح مختلف طراحی شده است. در پایان هر جلسه، با ارزیابی سریع امکان انتقال دانش‌آموزان بین مسیرها بر اساس پیشرفت آن‌ها وجود دارد.</p>
+    </div>
+    
+    <div class="path-container">
+        <!-- مسیر A -->
+        <div class="path-column path-a">
+            <div class="path-header">مسیر A: دانش‌آموزان پیشرفته</div>
+            
+            <div class="session">
+                <h4><i class="fas fa-calendar-day"></i> جلسه اول</h4>
+                <div class="goal">
+                    <h5>هدف:</h5>
+                    <p>درک رابطه کسر و اعشار، مقایسه کسرهای نامتجانش با مخرج‌های متفاوت</p>
+                </div>
+                <div class="activity">
+                    <h5>فعالیت:</h5>
+                    <p>"ایستگاه تبدیل": کار با جدول ارزش مکانی و کاغذهای گرید شده برای تبدیل کسر به اعشار. حل مسئله‌های کاربردی.</p>
+                </div>
+                <div class="assessment">
+                    <h5>ارزیابی:</h5>
+                    <p>ارائه یک مسئله چندمرحله‌ای شامل تبدیل و مقایسه کسرها به صورت شفاهی</p>
+                </div>
+            </div>
+            
+            <div class="session">
+                <h4><i class="fas fa-calendar-day"></i> جلسه دوم</h4>
+                <div class="goal">
+                    <h5>هدف:</h5>
+                    <p>جمع و تفریق کسرهای نامتجانش، حل مسئله‌های ترکیبی</p>
+                </div>
+                <div class="activity">
+                    <h5>فعالیت:</h5>
+                    <p>"طراح معما": دانش‌آموزان برای یکدیگر مسئله‌های کسری در قالب داستان طراحی می‌کنند.</p>
+                </div>
+                <div class="assessment">
+                    <h5>ارزیابی:</h5>
+                    <p>حل دو مسئله پیچیده کسری با توضیح مراحل حل</p>
+                </div>
+            </div>
+            
+            <div class="session">
+                <h4><i class="fas fa-calendar-day"></i> جلسه سوم</h4>
+                <div class="goal">
+                    <h5>هدف:</h5>
+                    <p>حل مسئله‌های چندمرحله‌ای با کسر، کاربرد در موقعیت‌های واقعی پیچیده</p>
+                </div>
+                <div class="activity">
+                    <h5>فعالیت:</h5>
+                    <p>"پروژه کسر در زندگی": طراحی یک پوستر از کاربرد کسر در آشپزی، خرید یا ورزش.</p>
+                </div>
+                <div class="assessment">
+                    <h5>ارزیابی:</h5>
+                    <p>طراحی و حل یک مسئله واقعی شخصی با استفاده از کسرها</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- مسیر B -->
+        <div class="path-column path-b">
+            <div class="path-header">مسیر B: دانش‌آموزان متوسط</div>
+            
+            <div class="session">
+                <h4><i class="fas fa-calendar-day"></i> جلسه اول</h4>
+                <div class="goal">
+                    <h5>هدف:</h5>
+                    <p>درک مفهوم کسر به عنوان بخشی از کل، مقایسه کسرهای متجانش (هم‌مخرج)</p>
+                </div>
+                <div class="activity">
+                    <h5>فعالیت:</h5>
+                    <p>"پیتزای کسری": تقسیم دایره‌های کاغذی به قسمت‌های مساوی و رنگ‌آمیزی بخش‌ها.</p>
+                </div>
+                <div class="assessment">
+                    <h5>ارزیابی:</h5>
+                    <p>تکمیل کاربرگ مقایسه کسرهای هم‌مخرج با استفاده از مدل‌های بصری</p>
+                </div>
+            </div>
+            
+            <div class="session">
+                <h4><i class="fas fa-calendar-day"></i> جلسه دوم</h4>
+                <div class="goal">
+                    <h5>هدف:</h5>
+                    <p>جمع و تفریق کسرهای متجانش با درک مفهوم واحد</p>
+                </div>
+                <div class="activity">
+                    <h5>فعالیت:</h5>
+                    <p>"مزرعه کسری": مدل‌سازی جمع و تفریق با استفاده از قطعات پازل.</p>
+                </div>
+                <div class="assessment">
+                    <h5>ارزیابی:</h5>
+                    <p>تکمیل ۵ مسئله جمع و تفریق کسرهای هم‌مخرج با مدل بصری</p>
+                </div>
+            </div>
+            
+            <div class="session">
+                <h4><i class="fas fa-calendar-day"></i> جلسه سوم</h4>
+                <div class="goal">
+                    <h5>هدف:</h5>
+                    <p>کاربرد کسرها در موقعیت‌های روزمره، درک کسر به عنوان تقسیم</p>
+                </div>
+                <div class="activity">
+                    <h5>فعالیت:</h5>
+                    <p>"فروشگاه کسری": شبیه‌سازی خرید با کسرها. بازی "بینگو کسری" با تصاویر و نمادها.</p>
+                </div>
+                <div class="assessment">
+                    <h5>ارزیابی:</h5>
+                    <p>توصیف یک موقعیت واقعی و نمایش آن با کسر</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- مسیر C -->
+        <div class="path-column path-c">
+            <div class="path-header">مسیر C: دانش‌آموزان نیازمند تقویت</div>
+            
+            <div class="session">
+                <h4><i class="fas fa-calendar-day"></i> جلسه اول</h4>
+                <div class="goal">
+                    <h5>هدف:</h5>
+                    <p>درک مفهوم جزء و کل با اشیاء ملموس، شناسایی صورتمخرج</p>
+                </div>
+                <div class="activity">
+                    <h5>فعالیت:</h5>
+                    <p>"کسرهای دست‌ساز": تقسیم اشیاء واقعی (میوه، شکلات، کاغذ رنگی) با قیچی و چسب.</p>
+                </div>
+                <div class="assessment">
+                    <h5>ارزیابی:</h5>
+                    <p>تشخیص و نام‌گذاری کسرها با استفاده از تصاویر و اشیاء فیزیکی</p>
+                </div>
+            </div>
+            
+            <div class="session">
+                <h4><i class="fas fa-calendar-day"></i> جلسه دوم</h4>
+                <div class="goal">
+                    <h5>هدف:</h5>
+                    <p>جمع کسرهای متجانس ساده با استفاده از مدل‌های فیزیکی</p>
+                </div>
+                <div class="activity">
+                    <h5>فعالیت:</h5>
+                    <p>"سطل کسری": استفاده از مکعب‌های رنگی یا لگو برای نشان‌دادن جمع کسرها.</p>
+                </div>
+                <div class="assessment">
+                    <h5>ارزیابی:</h5>
+                    <p>مدل‌سازی فیزیکی جمع دو کسر ساده و توصیف آن با کلمات</p>
+                </div>
+            </div>
+            
+            <div class="session">
+                <h4><i class="fas fa-calendar-day"></i> جلسه سوم</h4>
+                <div class="goal">
+                    <h5>هدف:</h5>
+                    <p>شناسایی کسرها در محیط اطراف، مقایسه کسرهای ساده با استفاده از مدل</p>
+                </div>
+                <div class="activity">
+                    <h5>فعالیت:</h5>
+                    <p>"شکار کسر": پیدا کردن کسرها در محیط کلاس (پنجره‌ها، کتاب‌ها).</p>
+                </div>
+                <div class="assessment">
+                    <h5>ارزیابی:</h5>
+                    <p>پیدا و نام‌بردن حداقل ۳ کسر در محیط اطراف با توضیح</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="games-section">
+        <div class="game-card game-a">
+            <h3>بازی‌های آموزشی مسیر A</h3>
+            <p><strong>1. جنگ کسرهای اعشاری:</strong> کارت‌بازی که در آن دانش‌آموزان کسرها و اعشارهای معادل را جمع می‌زنند و بزرگترین عدد برنده است.</p>
+            <p><strong>2. معمای کسری:</strong> بازی رومیزی چندنفره که باید با انجام محاسبات کسری از موانع عبور کنند.</p>
+        </div>
+        
+        <div class="game-card game-b">
+            <h3>بازی‌های آموزشی مسیر B</h3>
+            <p><strong>1. بینگو کسرها:</strong> کارت‌های بینگو با تصاویر کسری که باید با نماد عددی تطبیق داده شود.</p>
+            <p><strong>2. پازل مقایسه:</strong> پازل‌هایی که برای کامل شدن نیاز به مرتب‌کردن کسرها از کوچک به بزرگ دارند.</p>
+        </div>
+        
+        <div class="game-card game-c">
+            <h3>بازی‌های آموزشی مسیر C</h3>
+            <p><strong>1. کسرسازی با لگو:</strong> استفاده از مکعب‌های لگو برای ساختن مدل‌های فیزیکی کسرها.</p>
+            <p><strong>2. پیتزای جادویی:</strong> بازی فیزیکی با دایره‌های مغناطیسی که می‌توان به قسمت‌های مختلف تقسیم کرد.</p>
+        </div>
+    </div>
+    
+    <div class="resources-section">
+        <h2><i class="fas fa-link"></i> منابع رایگان آنلاین</h2>
+        
+        <div class="resource-category">
+            <h3><i class="fas fa-video"></i> ویدیوهای آموزشی</h3>
+            <ul class="resource-list">
+                <li><a href="https://www.roshd.ir/" target="_blank"><i class="fas fa-external-link-alt"></i> کانال رشد: کسرها برای کودکان</a></li>
+                <li><a href="https://fa.khanacademy.org/math/cc-third-grade-math/imp-fractions" target="_blank"><i class="fas fa-external-link-alt"></i> آکادمی خان فارسی: مقدمه‌ای بر کسرها</a></li>
+                <li><a href="https://www.simab.ir/" target="_blank"><i class="fas fa-external-link-alt"></i> سیماب: آموزش کسر با انیمیشن</a></li>
+            </ul>
+        </div>
+        
+        <div class="resource-category">
+            <h3><i class="fas fa-gamepad"></i> شبیه‌سازها و بازی‌های تعاملی</h3>
+            <ul class="resource-list">
+                <li><a href="https://phet.colorado.edu/fa/simulation/fraction-matcher" target="_blank"><i class="fas fa-external-link-alt"></i> PhET: سازنده کسرها (شبیه‌ساز تعاملی)</a></li>
+                <li><a href="https://www.mathplayground.com/index_fractions.html" target="_blank"><i class="fas fa-external-link-alt"></i> Math Playground: بازی‌های کسری تعاملی</a></li>
+                <li><a href="https://toytheater.com/category/teacher-tools/fraction-tools/" target="_blank"><i class="fas fa-external-link-alt"></i> Toy Theater: ابزارهای کسری مجازی</a></li>
+            </ul>
+        </div>
+        
+        <div class="resource-category">
+            <h3><i class="fas fa-print"></i> منابع قابل چاپ</h3>
+            <ul class="resource-list">
+                <li><a href="https://moalemwiki.ir/" target="_blank"><i class="fas fa-external-link-alt"></i> معلم‌ویکی: کاربرگ‌های رایگان کسر</a></li>
+                <li><a href="https://www.moalemyar.com/" target="_blank"><i class="fas fa-external-link-alt"></i> معلم یار: الگوهای آموزشی کسر</a></li>
+            </ul>
+        </div>
+    </div>
+    
+    <div class="notes">
+        <h3><i class="fas fa-clipboard-list"></i> نکات مهم برای اجرا</h3>
+        <ul>
+            <li><strong>انتقال بین مسیرها:</strong> در پایان هر جلسه، با ارزیابی سریع ۵ دقیقه‌ای، امکان جابجایی دانش‌آموزان بین مسیرها بر اساس پیشرفت فراهم شود.</li>
+            <li><strong>گروه‌بندی:</strong> دانش‌آموزان می‌توانند در برخی فعالیت‌ها به صورت گروه‌های مختلط کار کنند تا از هم‌آموزی بهره ببرند.</li>
+            <li><strong>تجهیزات:</strong> برای مسیر C حتماً از وسایل دست‌ساز و قابل لمس (کاغذ رنگی، قیچی، خمیر بازی، لگو) استفاده شود.</li>
+            <li><strong>تکلیف:</strong> تکالیف خانگی نیز بر اساس مسیرها طراحی و ارائه شود.</li>
+        </ul>
+    </div>
+    
+    <div class="footer">
+        <p>طرح درس شخصی‌سازی شده کسرها - پایه چهارم ابتدایی</p>
+        <p>طراحی شده با روش تاوت‌محور و شخصی‌سازی آموزش | قابل استفاده برای کلاس‌های 30 نفره</p>
+    </div>
+
+    <script>
+        // افزودن قابلیت کلیک برای کارت‌ها (اختیاری)
+        document.querySelectorAll('.path-column').forEach(column => {
+            column.addEventListener('click', function() {
+                this.style.transform = 'translateY(-10px)';
+                setTimeout(() => {
+                    this.style.transform = 'translateY(-5px)';
+                }, 200);
+            });
+        });
+        
+        // افزودن تأیید باز شدن لینک‌های خارجی
+        document.querySelectorAll('a[target="_blank"]').forEach(link => {
+            link.addEventListener('click', function(e) {
+                if(!confirm('آیا مایل به باز کردن لینک خارجی هستید؟')) {
+                    e.preventDefault();
+                }
+            });
+        });
+    </script>
+</body>
+</html>
